@@ -1,0 +1,51 @@
+apache:
+  replicaCount: 2
+  image:
+    repository: srinathsidhu12/microservice_app_helm
+    tag: "apache"
+  serviceName: apache-service
+  service:
+    port: 80
+    targetPort: 80
+
+
+catalog:
+  replicaCount: 1
+  image:
+    repository: srinathsidhu12/microservice_app_helm
+    tag: "catalog"
+  serviceName: catalog-service
+  service:
+    port: 8080
+    targetPort: 8080
+
+
+customer:
+  replicaCount: 1
+  image:
+    repository: srinathsidhu12/microservice_app_helm
+    tag: "customer"
+  serviceName: customer-service
+  service:
+    port: 8080
+    targetPort: 8080
+
+order:
+  replicaCount: 1
+  image:
+    repository: srinathsidhu12/microservice_app_helm
+    tag: "order"
+  serviceName: order-service
+  service:
+    port: 8080
+    targetPort: 8080
+  env:
+    ORDER_CUSTOMER_HOST: "customer-service"
+    ORDER_CUSTOMER_PORT: "8080"
+    ORDER_CATALOG_HOST: "catalog-service"
+    ORDER_CATALOG_PORT: "8080"
+
+
+
+
+
